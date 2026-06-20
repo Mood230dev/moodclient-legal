@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Mood Client</title>
+  <meta name="description" content="Mood Client Terms of Service. Read our terms before using the Mood Client Minecraft mod." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #7c6af7;
+      --accent2: #a78bfa;
+      --text: #e2e0ff;
+      --muted: #8b8aaa;
+      --danger: #f87171;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(124,106,247,0.14) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    nav a.nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    nav a.nav-link:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(124,106,247,0.12);
+      border: 1px solid rgba(124,106,247,0.3);
+      color: var(--accent2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 40%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .hero .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .toc h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .toc li { counter-increment: toc; }
+
+    .toc a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero) ".";
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      min-width: 2rem;
+    }
+
+    .toc a:hover { color: #fff; }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 1rem;
+    }
+
+    .section h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: rgba(124,106,247,0.2);
+      border: 1px solid rgba(124,106,247,0.4);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .section p, .section li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .section ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      list-style: none;
+    }
+
+    .section ul li::before {
+      content: "→";
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    .callout {
+      background: rgba(248,113,113,0.08);
+      border: 1px solid rgba(248,113,113,0.25);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      color: #fca5a5;
+      font-size: 0.9rem;
+    }
+
+    .callout strong { color: var(--danger); }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0.5rem 0 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">⚡ Mood Client</a>
+  <a href="privacy.html" class="nav-link">Privacy Policy →</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">Legal</div>
+  <h1>Terms of Service</h1>
+  <p class="meta">Last updated: June 20, 2025 &nbsp;·&nbsp; Effective immediately</p>
+</div>
+
+<div class="content">
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#s1">Acceptance of Terms</a></li>
+      <li><a href="#s2">Description of the Client</a></li>
+      <li><a href="#s3">Permitted Use</a></li>
+      <li><a href="#s4">Prohibited Use</a></li>
+      <li><a href="#s5">Discord Rich Presence</a></li>
+      <li><a href="#s6">Intellectual Property</a></li>
+      <li><a href="#s7">Disclaimer of Warranties</a></li>
+      <li><a href="#s8">Limitation of Liability</a></li>
+      <li><a href="#s9">Termination</a></li>
+      <li><a href="#s10">Changes to Terms</a></li>
+      <li><a href="#s11">Contact</a></li>
+    </ol>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="section" id="s1">
+    <h2><span class="num">01</span> Acceptance of Terms</h2>
+    <p>
+      By downloading, installing, or using <strong>Mood Client</strong> ("the Client", "the Software"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the Client.
+    </p>
+    <p style="margin-top:0.8rem;">
+      These Terms constitute a legally binding agreement between you ("User") and the Mood Client development team ("we", "us", "our").
+    </p>
+  </div>
+
+  <div class="section" id="s2">
+    <h2><span class="num">02</span> Description of the Client</h2>
+    <p>
+      Mood Client is a free, open-source Minecraft Fabric mod client designed to enhance gameplay through optional quality-of-life modules. The Client includes features such as combat utilities, movement improvements, visual enhancements, and Discord Rich Presence integration.
+    </p>
+  </div>
+
+  <div class="section" id="s3">
+    <h2><span class="num">03</span> Permitted Use</h2>
+    <p>You are permitted to:</p>
+    <ul>
+      <li>Download and use the Client for personal, non-commercial gameplay.</li>
+      <li>Modify the Client's source code for personal use.</li>
+      <li>Share the Client with others, provided these Terms are included.</li>
+      <li>Use the Client on Minecraft servers that permit such modifications.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s4">
+    <h2><span class="num">04</span> Prohibited Use</h2>
+    <p>You must <strong>not</strong>:</p>
+    <ul>
+      <li>Use the Client on servers that explicitly prohibit third-party clients or mods.</li>
+      <li>Sell, sublicense, or commercially distribute the Client or any derivative work.</li>
+      <li>Use the Client to harm, harass, or gain unfair advantages over other players in competitive environments that prohibit such tools.</li>
+      <li>Reverse-engineer the Client for malicious purposes.</li>
+      <li>Remove or alter copyright/attribution notices.</li>
+    </ul>
+    <div class="callout">
+      <strong>Important:</strong> Using this Client on servers that ban third-party software is entirely at your own risk. We hold no responsibility for any resulting bans or penalties.
+    </div>
+  </div>
+
+  <div class="section" id="s5">
+    <h2><span class="num">05</span> Discord Rich Presence</h2>
+    <p>
+      Mood Client integrates with Discord's Rich Presence API to display your in-game status (such as current activity and elapsed time) on your Discord profile. By using this feature, you acknowledge:
+    </p>
+    <ul>
+      <li>Discord Rich Presence data (status text, timestamps) is shared with Discord's servers per Discord's own <a href="https://discord.com/privacy" target="_blank" rel="noopener" style="color:var(--accent2);">Privacy Policy</a>.</li>
+      <li>No additional personal data beyond what Discord's IPC protocol requires is collected by us.</li>
+      <li>You can disable this feature at any time without affecting other Client functionality.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s6">
+    <h2><span class="num">06</span> Intellectual Property</h2>
+    <p>
+      All original source code, designs, and assets created for Mood Client are the intellectual property of the Mood Client development team. Minecraft itself is the property of Mojang Studios / Microsoft. This Client is not affiliated with, endorsed by, or sponsored by Mojang Studios or Microsoft.
+    </p>
+  </div>
+
+  <div class="section" id="s7">
+    <h2><span class="num">07</span> Disclaimer of Warranties</h2>
+    <p>
+      The Client is provided <strong>"as is"</strong> without warranty of any kind, express or implied. We make no representations regarding the accuracy, reliability, availability, or fitness for a particular purpose of the Client. Use at your own risk.
+    </p>
+  </div>
+
+  <div class="section" id="s8">
+    <h2><span class="num">08</span> Limitation of Liability</h2>
+    <p>
+      To the fullest extent permitted by law, the Mood Client team shall not be liable for any indirect, incidental, special, or consequential damages arising from your use of the Client, including but not limited to game account bans, data loss, or service interruptions.
+    </p>
+  </div>
+
+  <div class="section" id="s9">
+    <h2><span class="num">09</span> Termination</h2>
+    <p>
+      We reserve the right to terminate or restrict your access to official Mood Client resources (releases, support channels) at any time, for any reason, without notice. Violations of these Terms may result in immediate termination of access.
+    </p>
+  </div>
+
+  <div class="section" id="s10">
+    <h2><span class="num">10</span> Changes to Terms</h2>
+    <p>
+      We reserve the right to modify these Terms at any time. Changes will be posted on this page with an updated effective date. Continued use of the Client after changes constitutes acceptance of the revised Terms.
+    </p>
+  </div>
+
+  <div class="section" id="s11">
+    <h2><span class="num">11</span> Contact</h2>
+    <p>
+      For questions regarding these Terms, please reach out via our official Discord server or GitHub repository. We aim to respond within a reasonable time frame.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 Mood Client. All rights reserved.</p>
+  <p style="margin-top:0.4rem;">
+    <a href="index.html">Home</a> &nbsp;·&nbsp;
+    <a href="privacy.html">Privacy Policy</a>
+  </p>
+</footer>
+
+</body>
+</html>
