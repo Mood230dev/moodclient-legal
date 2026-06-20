@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Mood Client</title>
+  <meta name="description" content="Mood Client Privacy Policy. Learn how we handle your data when using the Mood Client Minecraft mod." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --surface2: #16161f;
+      --border: rgba(255,255,255,0.07);
+      --accent: #34d399;
+      --accent2: #6ee7b7;
+      --text: #d1fae5;
+      --muted: #7dab97;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 40% at 50% -5%, rgba(52,211,153,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 30% at 85% 85%, rgba(110,231,183,0.06) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #fff 30%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+
+    nav a.nav-link {
+      color: #7dab97;
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    nav a.nav-link:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 5rem 2rem 3rem;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.28);
+      color: var(--accent2);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #fff 40%, var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .hero .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── SUMMARY CARDS ── */
+    .summary {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .sum-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .sum-card .icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .sum-card .label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sum-card .val {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+      line-height: 1.5;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .toc h2 {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .toc ol {
+      list-style: none;
+      counter-reset: toc;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .toc li { counter-increment: toc; }
+
+    .toc a {
+      color: var(--accent2);
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero) ".";
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 500;
+      min-width: 2rem;
+    }
+
+    .toc a:hover { color: #fff; }
+
+    /* ── SECTIONS ── */
+    .section {
+      margin-bottom: 2.8rem;
+    }
+
+    .section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding-top: 1rem;
+    }
+
+    .section h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: rgba(52,211,153,0.15);
+      border: 1px solid rgba(52,211,153,0.35);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent2);
+    }
+
+    .section p, .section li {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .section ul {
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      list-style: none;
+    }
+
+    .section ul li::before {
+      content: "→";
+      color: var(--accent);
+      margin-right: 0.5rem;
+    }
+
+    .highlight {
+      background: rgba(52,211,153,0.07);
+      border: 1px solid rgba(52,211,153,0.2);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-top: 1rem;
+      color: var(--accent2);
+      font-size: 0.9rem;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0.5rem 0 2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    a { color: var(--accent2); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-brand">⚡ Mood Client</a>
+  <a href="terms.html" class="nav-link">Terms of Service →</a>
+</nav>
+
+<div class="hero">
+  <div class="badge">Legal</div>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Last updated: June 20, 2025 &nbsp;·&nbsp; Effective immediately</p>
+</div>
+
+<!-- Quick summary cards -->
+<div class="summary">
+  <div class="sum-card">
+    <span class="icon">🚫</span>
+    <div>
+      <div class="label">No Data Sold</div>
+      <div class="val">We never sell your personal data to third parties.</div>
+    </div>
+  </div>
+  <div class="sum-card">
+    <span class="icon">📦</span>
+    <div>
+      <div class="label">Minimal Collection</div>
+      <div class="val">We collect only what is strictly necessary.</div>
+    </div>
+  </div>
+  <div class="sum-card">
+    <span class="icon">🔒</span>
+    <div>
+      <div class="label">Local Storage</div>
+      <div class="val">Config & settings stored locally on your device only.</div>
+    </div>
+  </div>
+  <div class="sum-card">
+    <span class="icon">💬</span>
+    <div>
+      <div class="label">Discord Only</div>
+      <div class="val">Only Discord IPC data is transmitted — to Discord.</div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#p1">Who We Are</a></li>
+      <li><a href="#p2">Data We Collect</a></li>
+      <li><a href="#p3">Data We Do NOT Collect</a></li>
+      <li><a href="#p4">Discord Rich Presence</a></li>
+      <li><a href="#p5">Local Storage</a></li>
+      <li><a href="#p6">Third-Party Services</a></li>
+      <li><a href="#p7">Children's Privacy</a></li>
+      <li><a href="#p8">Your Rights</a></li>
+      <li><a href="#p9">Data Security</a></li>
+      <li><a href="#p10">Changes to This Policy</a></li>
+      <li><a href="#p11">Contact</a></li>
+    </ol>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="section" id="p1">
+    <h2><span class="num">01</span> Who We Are</h2>
+    <p>
+      Mood Client is an independent, open-source Minecraft Fabric mod client developed by a small team of enthusiasts. We are not affiliated with Mojang Studios, Microsoft, or Discord Inc.
+    </p>
+    <p style="margin-top:0.8rem;">
+      This Privacy Policy explains how Mood Client handles information when you use the software. We are committed to protecting your privacy and being transparent about our practices.
+    </p>
+  </div>
+
+  <div class="section" id="p2">
+    <h2><span class="num">02</span> Data We Collect</h2>
+    <p>Mood Client collects minimal information, strictly limited to what is required for functionality:</p>
+    <ul>
+      <li><strong style="color:var(--text);">In-game state data</strong> — Your current activity (in-menu, playing singleplayer, or connected to a server address) used solely to power Discord Rich Presence.</li>
+      <li><strong style="color:var(--text);">Module configurations</strong> — Your enabled modules and their settings, stored locally in a JSON file on your device. Never transmitted externally.</li>
+      <li><strong style="color:var(--text);">Friend list</strong> — Usernames you add to your local friend list. Stored locally only.</li>
+    </ul>
+    <div class="highlight">
+      ✅ All of the above data stays on <strong>your machine</strong>. We have no servers that receive this data.
+    </div>
+  </div>
+
+  <div class="section" id="p3">
+    <h2><span class="num">03</span> Data We Do NOT Collect</h2>
+    <p>We explicitly do <strong>not</strong> collect:</p>
+    <ul>
+      <li>Your real name, email address, or any personal identifiers.</li>
+      <li>Your Minecraft account credentials or session tokens.</li>
+      <li>Your IP address or geolocation data.</li>
+      <li>Your chat messages or in-game communications.</li>
+      <li>Telemetry, analytics, or crash reports sent to our servers.</li>
+      <li>Any behavioral or usage tracking data.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="p4">
+    <h2><span class="num">04</span> Discord Rich Presence</h2>
+    <p>
+      Mood Client uses Discord's local IPC (Inter-Process Communication) pipe to display your in-game status on your Discord profile. This works as follows:
+    </p>
+    <ul>
+      <li>The Client communicates with the <strong>Discord desktop app running on your computer</strong> via a local named pipe (<code style="color:var(--accent2);background:rgba(0,0,0,0.3);padding:0.1rem 0.4rem;border-radius:4px;">\\.\pipe\discord-ipc-0</code>).</li>
+      <li>Data sent includes: a status text (e.g. "Playing on a Server"), a server address or "Singleplayer", and an elapsed time counter.</li>
+      <li>This data is processed by Discord according to <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's Privacy Policy</a>.</li>
+      <li>No data is sent to Mood Client servers — the pipe is a direct local connection to your own Discord client.</li>
+    </ul>
+    <p style="margin-top:0.8rem;">
+      You may disable the Discord Rich Presence feature at any time. Doing so stops all IPC communication.
+    </p>
+  </div>
+
+  <div class="section" id="p5">
+    <h2><span class="num">05</span> Local Storage</h2>
+    <p>Mood Client stores the following files locally on your device:</p>
+    <ul>
+      <li><strong style="color:var(--text);">config.json</strong> — Module settings and preferences.</li>
+      <li><strong style="color:var(--text);">friends.json</strong> — Your local friends list (usernames only).</li>
+      <li><strong style="color:var(--text);">profiles/</strong> — Saved module configuration profiles.</li>
+    </ul>
+    <p style="margin-top:0.8rem;">
+      These files are created in your Minecraft run directory. You can inspect, edit, or delete them at any time.
+    </p>
+  </div>
+
+  <div class="section" id="p6">
+    <h2><span class="num">06</span> Third-Party Services</h2>
+    <p>Mood Client may interact with the following third-party services:</p>
+    <ul>
+      <li><strong style="color:var(--text);">Discord</strong> — For Rich Presence. Governed by <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's Privacy Policy</a>.</li>
+      <li><strong style="color:var(--text);">Minecraft / Mojang</strong> — Authentication and session management are handled entirely by the vanilla Minecraft launcher. Governed by <a href="https://privacy.microsoft.com" target="_blank" rel="noopener">Microsoft's Privacy Policy</a>.</li>
+    </ul>
+    <p style="margin-top:0.8rem;">
+      We are not responsible for the data practices of these third-party services.
+    </p>
+  </div>
+
+  <div class="section" id="p7">
+    <h2><span class="num">07</span> Children's Privacy</h2>
+    <p>
+      Mood Client is not directed at children under the age of 13 (or the applicable age of digital consent in your jurisdiction). Since we do not collect any personal data, there is no risk of inadvertently collecting data from minors through our software. However, use of Discord and Minecraft is subject to their own age requirements.
+    </p>
+  </div>
+
+  <div class="section" id="p8">
+    <h2><span class="num">08</span> Your Rights</h2>
+    <p>
+      Since Mood Client does not collect or store personal data on external servers, there is no personal data held by us to access, correct, or delete. All data related to Mood Client resides on your local device, and you have full control over it at all times.
+    </p>
+    <p style="margin-top:0.8rem;">
+      You may delete all locally stored Mood Client data at any time by removing the relevant files from your Minecraft directory.
+    </p>
+  </div>
+
+  <div class="section" id="p9">
+    <h2><span class="num">09</span> Data Security</h2>
+    <p>
+      Because Mood Client does not transmit personal data to external servers, our attack surface is minimal. Local configuration files are stored in plaintext JSON for transparency and user accessibility. We recommend keeping your device and operating system up to date to maintain security.
+    </p>
+  </div>
+
+  <div class="section" id="p10">
+    <h2><span class="num">10</span> Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time to reflect changes in the Client's functionality. When we do, we will update the "Last updated" date at the top of this page. We encourage you to review this page periodically.
+    </p>
+  </div>
+
+  <div class="section" id="p11">
+    <h2><span class="num">11</span> Contact</h2>
+    <p>
+      If you have any questions, concerns, or requests regarding this Privacy Policy, please contact us through our official Discord server or GitHub repository. We will do our best to respond promptly.
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2025 Mood Client. All rights reserved.</p>
+  <p style="margin-top:0.4rem;">
+    <a href="index.html">Home</a> &nbsp;·&nbsp;
+    <a href="terms.html">Terms of Service</a>
+  </p>
+</footer>
+
+</body>
+</html>
