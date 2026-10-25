@@ -1,10 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mood Client — Legal</title>
-  <meta name="description" content="Mood Client for Minecraft — Terms of Service and Privacy Policy." />
+  <title>MoodClient — Hukuki Belgeler &amp; Legal Hub</title>
+  <meta name="description" content="MoodClient resmi kullanım şartları ve gizlilik politikası belgeleri." />
+  <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,17 +13,21 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0a0a0f;
-      --surface: #111118;
-      --border: rgba(255,255,255,0.07);
-      --accent: #7c6af7;
-      --accent2: #a78bfa;
-      --text: #e2e0ff;
-      --muted: #8b8aaa;
+      --bg: #000000;
+      --bg-layer: #050505;
+      --surface: #080808;
+      --surface-card: #0d0d0d;
+      --surface-elevated: #121212;
+      --border: #1a1a1a;
+      --border-hover: #252525;
+      --text: #ffffff;
+      --text-sub: #e8e8e8;
+      --muted: #a0a0a0;
+      --muted-dim: #707070;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -30,17 +35,16 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
+      padding: 2rem 1.5rem;
+      position: relative;
     }
 
-    /* Animated background */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background:
-        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(124,106,247,0.18) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(167,139,250,0.10) 0%, transparent 60%);
+        radial-gradient(ellipse 70% 40% at 50% 15%, rgba(255,255,255,0.06) 0%, transparent 65%);
       pointer-events: none;
       z-index: 0;
     }
@@ -49,31 +53,52 @@
       position: relative;
       z-index: 1;
       text-align: center;
-      max-width: 600px;
+      max-width: 680px;
+      width: 100%;
+    }
+
+    .brand-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+    }
+
+    .brand-header img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 16px rgba(255,255,255,0.3));
+    }
+
+    .brand-header span {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #ffffff;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(124,106,247,0.15);
-      border: 1px solid rgba(124,106,247,0.35);
-      color: var(--accent2);
-      font-size: 0.75rem;
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       padding: 0.35rem 1rem;
       border-radius: 999px;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 6vw, 3.5rem);
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
       font-weight: 700;
-      line-height: 1.1;
-      background: linear-gradient(135deg, #fff 30%, var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: #ffffff;
       margin-bottom: 1rem;
     }
 
@@ -81,80 +106,148 @@
       color: var(--muted);
       font-size: 1.05rem;
       line-height: 1.7;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.75rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .cards {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
     }
 
     .card {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0.75rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem 2.5rem;
+      border-radius: 14px;
+      padding: 1.75rem;
       text-decoration: none;
       color: var(--text);
-      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-      min-width: 200px;
+      transition: all 0.25s ease;
+      position: relative;
     }
 
     .card:hover {
-      border-color: rgba(124,106,247,0.5);
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(124,106,247,0.15);
+      border-color: var(--border-hover);
+      background: var(--surface-card);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
     }
 
     .card .icon {
-      font-size: 2rem;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+
+    .card .arrow {
+      color: var(--muted-dim);
+      font-size: 1.1rem;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .card:hover .arrow {
+      transform: translateX(4px);
+      color: #ffffff;
     }
 
     .card .title {
-      font-weight: 600;
-      font-size: 1rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #ffffff;
+      letter-spacing: -0.01em;
     }
 
     .card .desc {
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .site-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .site-link:hover {
+      color: #ffffff;
+      border-color: var(--border-hover);
+      background: var(--surface-card);
     }
 
     footer {
       position: relative;
       z-index: 1;
       margin-top: 4rem;
-      color: var(--muted);
-      font-size: 0.8rem;
+      color: var(--muted-dim);
+      font-size: 0.82rem;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="badge">Mood Client</div>
-    <h1>Legal Documents</h1>
+    <div class="brand-header">
+      <img src="logo.png" alt="MoodClient" />
+      <span>MoodClient</span>
+    </div>
+
+    <div class="badge">Legal Documents</div>
+    <h1>Resmi Belgeler</h1>
     <p class="sub">
-      Minecraft için tasarlanmış Mood Client'ın resmi hukuki belgelerine buradan ulaşabilirsiniz.
+      MoodClient için hazırlanmış Hizmet Şartları ve Gizlilik Politikası yasal bilgilendirmeleri.
     </p>
+
     <div class="cards">
       <a href="terms.html" class="card">
-        <span class="icon">📜</span>
+        <div class="card-top">
+          <span class="icon">📜</span>
+          <span class="arrow">&rarr;</span>
+        </div>
         <span class="title">Terms of Service</span>
-        <span class="desc">Kullanım Koşulları</span>
+        <span class="desc">Kullanım Koşulları, izin verilen kullanımlar ve yasal sorumluluk sınırları.</span>
       </a>
+
       <a href="privacy.html" class="card">
-        <span class="icon">🔒</span>
+        <div class="card-top">
+          <span class="icon">🔒</span>
+          <span class="arrow">&rarr;</span>
+        </div>
         <span class="title">Privacy Policy</span>
-        <span class="desc">Gizlilik Politikası</span>
+        <span class="desc">Veri güvenliği, yerel depolama prensibi ve Discord Rich Presence gizlilik beyanı.</span>
+      </a>
+    </div>
+
+    <div>
+      <a href="https://www.moodclient.com" class="site-link" target="_blank" rel="noopener">
+        <span>moodclient.com Ana Sayfasına Git</span>
+        <span>&rarr;</span>
       </a>
     </div>
   </div>
-  <footer>&copy; 2025 Mood Client. All rights reserved.</footer>
+
+  <footer>&copy; 2025-2026 MoodClient. All rights reserved.</footer>
 </body>
 </html>
